@@ -3,7 +3,7 @@ name: Build Black Russia APK
 on:
   push:
     branches: [ main, master ]
-  workflow_dispatch: # Позволяет запускать сборку вручную кнопкой в GitHub
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,27 +19,28 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    # 1. Устанавливаем старую версию NDK (r19), чтобы избежать ошибки gnustl_static
+    # 1. Устанавливаем NDK
     - name: Setup Android NDK
       uses: nttld/setup-ndk@v1
       id: setup-ndk
       with:
-        ndk-version: r19 
-        add-to-path: true # Обязательно true, чтобы ndk-build работал из командной строки
+        ndk-version: r19
+        add-to-path: true
 
-    # 2. Компилируем JNI исходники (создаем libsamp.so)
+    # 2. Компилируем JNI исходники (с очисткой мусора)
     - name: Compile JNI Source
       working-directory: Jni source
       run: |
-        # Запускаем сборку (используем все ядра для скорости)
+        # Очищаем старые сгенерированные файлы (решает ошибку multiple target patterns)
+        rm -rf obj
+        rm -rf libs
+        # Запускаем сборку
         ndk-build -j$(nproc)
         
-    # 3. Копируем скомпилированную библиотеку в папку проекта
+    # 3. Копируем скомпилированную библиотеку
     - name: Copy libsamp.so
       run: |
-        # Проверяем, что файл создался
         ls -la "Jni source/libs/armeabi-v7a/"
-        # Создаем папку, если ее нет, и копируем
         mkdir -p app/jniLibs/armeabi-v7a/
         cp "Jni source/libs/armeabi-v7a/libsamp.so" "app/jniLibs/armeabi-v7a/libsamp.so"
 
