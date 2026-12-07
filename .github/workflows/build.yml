@@ -1,0 +1,58 @@
+name: Build Black Russia APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    # 1. Устанавливаем Android NDK (нужен для компиляции C++)
+    - name: Setup Android NDK
+      uses: nttld/setup-ndk@v1
+      id: setup-ndk
+      with:
+        ndk-version: r25c # Можно попробовать r26b или r27, если r25c не подойдет
+        add-to-path: false
+
+    # 2. Компилируем JNI исходники (создаем libsamp.so)
+    - name: Compile JNI Source
+      working-directory: Jni source
+      run: |
+        # Используем ndk-build из установленного NDK
+        ${{ steps.setup-ndk.outputs.ndk-path }}/ndk-build -j
+        
+    # 3. Копируем скомпилированную библиотеку в папку проекта (как сказано в туториале)
+    - name: Copy libsamp.so
+      run: |
+        # Проверяем, что файл создался
+        ls -la "Jni source/libs/armeabi-v7a/"
+        # Копируем в папку, откуда его берет Android Studio
+        cp "Jni source/libs/armeabi-v7a/libsamp.so" "app/jniLibs/armeabi-v7a/libsamp.so"
+
+    # 4. Даем права на gradlew
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    # 5. Собираем APK через Gradle
+    - name: Build APK with Gradle
+      run: ./gradlew assembleDebug
+
+    # 6. Загружаем готовый APK как артефакт
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: BlackRussia-APK
+        path: app/build/outputs/apk/debug/*.apk
