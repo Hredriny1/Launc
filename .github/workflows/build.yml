@@ -3,7 +3,7 @@ name: Build Black Russia APK
 on:
   push:
     branches: [ main, master ]
-  workflow_dispatch:
+  workflow_dispatch: # Позволяет запускать сборку вручную кнопкой в GitHub
 
 jobs:
   build:
@@ -27,22 +27,22 @@ jobs:
         ndk-version: r19
         add-to-path: true
 
-    # 2. Компилируем JNI исходники (с очисткой мусора)
+    # 2. Компилируем JNI исходники
     - name: Compile JNI Source
       working-directory: Jni source
       run: |
-        # Очищаем старые сгенерированные файлы (решает ошибку multiple target patterns)
+        # Очищаем старые сгенерированные файлы во избежание ошибок multiple target patterns
         rm -rf obj
         rm -rf libs
         # Запускаем сборку
         ndk-build -j$(nproc)
         
-    # 3. Копируем скомпилированную библиотеку
-    - name: Copy libsamp.so
+    # 3. Копируем скомпилированную библиотеку (исправлено на libsampvoice.so)
+    - name: Copy libsampvoice.so
       run: |
         ls -la "Jni source/libs/armeabi-v7a/"
         mkdir -p app/jniLibs/armeabi-v7a/
-        cp "Jni source/libs/armeabi-v7a/libsamp.so" "app/jniLibs/armeabi-v7a/libsamp.so"
+        cp "Jni source/libs/armeabi-v7a/libsampvoice.so" "app/jniLibs/armeabi-v7a/libsampvoice.so"
 
     # 4. Даем права на gradlew
     - name: Grant execute permission for gradlew
