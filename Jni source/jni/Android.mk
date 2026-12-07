@@ -37,6 +37,8 @@ FILE_LIST += $(wildcard $(LOCAL_PATH)/voice/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/cryptors/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/../santrope-tea-gtasa/encryption/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/../santrope-tea-gtasa/encryption/*.c)
+FILE_LIST += $(wildcard $(LOCAL_PATH)/net/netrpc.cpp)
+FILE_LIST += $(wildcard $(LOCAL_PATH)/net/scriptrpc.cpp)
 
 # vendor
 FILE_LIST += $(wildcard $(LOCAL_PATH)/vendor/ini/*.cpp)
