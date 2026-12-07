@@ -3,8 +3,7 @@
 #include <stdint.h>
 #include "str_obfuscator_no_template.hpp"
 
-// 2 = 1
-#define MAX_SERVERS	2
+#define MAX_SERVERS	1
 
 class CSetServer
 {
