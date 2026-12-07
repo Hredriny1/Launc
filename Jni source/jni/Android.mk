@@ -37,12 +37,10 @@ FILE_LIST += $(wildcard $(LOCAL_PATH)/voice/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/cryptors/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/../santrope-tea-gtasa/encryption/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/../santrope-tea-gtasa/encryption/*.c)
-FILE_LIST += $(wildcard $(LOCAL_PATH)/net/netrpc.cpp)
-FILE_LIST += $(wildcard $(LOCAL_PATH)/net/scriptrpc.cpp)
 
 # vendor
 FILE_LIST += $(wildcard $(LOCAL_PATH)/vendor/ini/*.cpp)
-FILE_LIST += $(wildcard $(LOCAL_PATH)/vendor/raknet/*.cpp)
+FILE_LIST += $(wildcard $(LOCAL_PATH)/vendor/RakNet/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/vendor/RakNet/SAMP/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/vendor/imgui/*.cpp)
 FILE_LIST += $(wildcard $(LOCAL_PATH)/vendor/hash/md5.cpp)
@@ -50,4 +48,5 @@ FILE_LIST += $(wildcard $(LOCAL_PATH)/vendor/hash/md5.cpp)
 LOCAL_SRC_FILES := $(FILE_LIST:$(LOCAL_PATH)/%=%)
 LOCAL_STATIC_LIBRARIES := libopenal libopus libenet
 LOCAL_CPPFLAGS := -w -s -fvisibility=hidden -pthread -Wall -fpack-struct=1 -O2 -std=c++14 -fexceptions
+
 include $(BUILD_SHARED_LIBRARY)
