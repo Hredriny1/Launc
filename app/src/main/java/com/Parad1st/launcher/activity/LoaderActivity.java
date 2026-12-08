@@ -36,7 +36,7 @@ public class LoaderActivity extends AppCompatActivity {
 
     public void startDownload() {
         folder = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-        String url = "www.luxrussia.online/black-cache.7z";
+        String url = "https://www.dropbox.com/scl/fi/mkaz3cn1boc2viiein562/black-cache.7z.zip?rlkey=2ppfehllzntlw5h906jfekqbl&st=x875amt4&dl=1";
         createDownloadTask(url, folder.getPath()).start();
     }
 
